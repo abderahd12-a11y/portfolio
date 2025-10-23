@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>Portfolio</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> À propos</a></li>
+                <li><a href="#skills"><i class="fas fa-cogs"></i> Compétences</a></li>
+                <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projets</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue sur mon Portfolio</h1>
+            <p>Développeur Full Stack Passionné</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Education Section -->
+    <section id="about" class="about">
+        <h2><i class="fas fa-user-graduate"></i> À propos / Formation</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>Licence Développement Logiciel</h3>
+                <p><strong>Université Mundiapolis</strong> — Casablanca</p>
+                <p>Statut : Étudiant (2025 - 2026)</p>
+                <p>Portfolio : <a href="https://abderrahmane-houdoud.vercel.app/" target="_blank" rel="noopener">abderrahmane-houdoud.vercel.app</a></p>
+            </div>
+
+            <div class="education-list">
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="edu-content">
+                        <h4>Licence Développement Logiciel</h4>
+                        <a href="#" class="edu-link">Université Mundiapolis</a>
+                        <span class="edu-dates">2025 - 2026</span>
+                        <p>Formation complète en développement logiciel, se concentrant sur les technologies web modernes et les meilleures pratiques.</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-code"></i></div>
+                    <div class="edu-content">
+                        <h4>Développement Frontend</h4>
+                        <a href="#" class="edu-link">Université Mundiapolis</a>
+                        <span class="edu-dates">2025 - 2026</span>
+                        <p>Applications web responsives et interactives utilisant HTML, CSS, JavaScript et les frameworks modernes.</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-server"></i></div>
+                    <div class="edu-content">
+                        <h4>Développement Backend</h4>
+                        <a href="#" class="edu-link">Université Mundiapolis</a>
+                        <span class="edu-dates">2025 - 2026</span>
+                        <p>Applications côté serveur et APIs utilisant diverses technologies et bases de données.</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="edu-content">
+                        <h4>Licence Mundiapolis</h4>
+                        <a href="#" class="edu-link">Université Mundiapolis</a>
+                        <span class="edu-dates">2025 - 2026</span>
+                        <p>Programme de licence spécialisé en développement logiciel avec focus sur l'innovation technologique.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2><i class="fas fa-cogs"></i> Mes Compétences</h2>
+        <div class="skills-grid">
+            <% skills.forEach(skill => { %>
+                <div class="skill-card">
+                    <i class="<%= skill.icon %>"></i>
+                    <h3><%= skill.name %></h3>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: <%= skill.level %>%"></div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        <% if (typeof devopsSkills !== 'undefined' && devopsSkills && devopsSkills.length) { %>
+            <h2 style="margin-top:3rem;"><i class="fas fa-tools"></i> Bases de DevOps</h2>
+            <div class="skills-grid">
+                <% devopsSkills.forEach(skill => { %>
+                    <div class="skill-card">
+                        <i class="<%= skill.icon %>"></i>
+                        <h3><%= skill.name %></h3>
+                        <div class="skill-level">
+                            <div class="skill-progress" style="width: <%= skill.level %>%"></div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <h2><i class="fas fa-project-diagram"></i> Mes Projets</h2>
+        <div class="projects-grid">
+            <% projects.forEach(project => { %>
+                <div class="project-card">
+                    <img src="<%= project.image %>" alt="<%= project.title %>">
+                    <div class="project-card-content">
+                        <h3><%= project.title %></h3>
+                        <p><%= project.description %></p>
+                        <div class="project-technologies">
+                            <% if (project.technologies) { %>
+                                <% project.technologies.forEach(tech => { %>
+                                    <span class="tech-tag"><%= tech %></span>
+                                <% }); %>
+                            <% } %>
+                        </div>
+                        <div class="project-links">
+                            <a href="<%= project.link %>" class="btn-primary">
+                                <i class="fas fa-external-link-alt"></i> Voir le projet
+                            </a>
+                            <% if (project.github) { %>
+                                <a href="<%= project.github %>" class="btn-secondary">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2><i class="fas fa-envelope"></i> Contactez-moi</h2>
+        <div class="contact-form">
+            <form action="/contact" method="POST">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Votre email" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-comment"></i>
+                    <textarea name="message" placeholder="Votre message" required></textarea>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Mon Portfolio. Tous droits réservés.</p>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+</body>
+</html> 
